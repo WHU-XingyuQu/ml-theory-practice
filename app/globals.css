@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 248 247 242;
+  --foreground: 19 29 33;
+  --muted: 89 102 110;
+  --border: 203 213 225;
+  --panel: 255 255 255;
+  --accent: 12 116 96;
+}
+
+.dark {
+  --background: 9 14 20;
+  --foreground: 236 242 247;
+  --muted: 153 168 181;
+  --border: 51 65 85;
+  --panel: 15 23 42;
+  --accent: 94 234 212;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: rgb(var(--background));
+  background-image:
+    radial-gradient(circle at top left, rgba(56, 189, 157, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52), transparent 32%);
+  color: rgb(var(--foreground));
+  font-family: var(--font-ui);
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 22%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.45), transparent 32%);
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.28);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75rem 0;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-slate-200/80 bg-white/80 shadow-panel backdrop-blur dark:border-slate-800 dark:bg-slate-950/65;
+  }
+
+  .docs-content {
+    @apply prose prose-slate max-w-none text-[1.05rem] leading-8 dark:prose-invert;
+    font-family: var(--font-copy);
+  }
+
+  .docs-content h1,
+  .docs-content h2,
+  .docs-content h3,
+  .docs-content h4 {
+    font-family: var(--font-ui);
+  }
+
+  .docs-content h1 {
+    @apply mb-4 text-4xl font-semibold tracking-tight text-slate-950 dark:text-slate-50;
+  }
+
+  .docs-content h2 {
+    @apply mt-12 border-b border-slate-200 pb-3 text-2xl font-semibold dark:border-slate-800;
+  }
+
+  .docs-content p,
+  .docs-content li {
+    @apply text-slate-700 dark:text-slate-300;
+  }
+
+  .docs-content strong {
+    @apply text-slate-950 dark:text-white;
+  }
+
+  .docs-content a {
+    @apply font-medium text-teal-700 decoration-teal-500 underline-offset-4 hover:underline dark:text-teal-300;
+  }
+
+  .docs-content code::before,
+  .docs-content code::after {
+    content: none;
+  }
+
+  .docs-content :not(pre) > code {
+    @apply rounded-md bg-slate-200/70 px-1.5 py-1 text-[0.9em] text-slate-900 dark:bg-slate-800/80 dark:text-slate-100;
+  }
+
+  .docs-content blockquote {
+    @apply border-l-4 border-teal-500/60 bg-teal-500/5 px-5 py-3 italic text-slate-700 dark:text-slate-300;
+  }
+}

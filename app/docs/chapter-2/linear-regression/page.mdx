@@ -1,0 +1,87 @@
+import { LocalizedText } from "@/components/localized-text";
+
+export const metadata = {
+  title: "Chapter 2: Linear Regression"
+};
+
+<article className="docs-content">
+
+<h1>
+  <LocalizedText en="Chapter 2: Linear Regression" zh="第 2 章：线性回归" />
+</h1>
+
+<p>
+  <LocalizedText
+    en="Linear regression models a target value as a weighted sum of the input features plus a bias term. For a feature vector "
+    zh="线性回归将目标值表示为输入特征的加权和再加上偏置项。对于特征向量 "
+  />
+  $\mathbf{x} \in \mathbb{R}^d$
+  <LocalizedText en=", the prediction is written as " zh="，预测值写作 " />
+  $\hat{y} = \mathbf{w}^\top \mathbf{x} + b$.
+</p>
+
+<h2>
+  <LocalizedText en="Mean Squared Error" zh="均方误差" />
+</h2>
+
+<p>
+  <LocalizedText
+    en="To train the model, we often minimize the mean squared error (MSE) between predictions and labels:"
+    zh="训练模型时，我们通常最小化预测值与真实标签之间的均方误差（MSE）："
+  />
+</p>
+
+$$
+\mathcal{L}(\mathbf{w}, b) = \frac{1}{n} \sum_{i=1}^{n}\left(y_i - (\mathbf{w}^{\top}\mathbf{x}_i + b)\right)^2
+$$
+
+<p>
+  <LocalizedText
+    en="This objective penalizes large residuals, and because it is differentiable, it works well with gradient-based optimization."
+    zh="这个目标函数会对较大的残差给予更强惩罚，并且由于它可导，因此很适合用基于梯度的优化方法来训练。"
+  />
+</p>
+
+<h2>
+  <LocalizedText en="Python Example" zh="Python 示例" />
+</h2>
+
+<p>
+  <LocalizedText
+    en="The snippet below fits a straight line with NumPy and reports the final parameters:"
+    zh="下面的代码使用 NumPy 拟合一条直线，并输出最终参数："
+  />
+</p>
+
+```python
+import numpy as np
+
+# Synthetic data generated from y = 3x + 2 with light noise.
+rng = np.random.default_rng(7)
+x = np.linspace(0, 10, 50)
+y = 3 * x + 2 + rng.normal(0, 1, size=x.shape)
+
+# Closed-form solution using the normal equation.
+X = np.column_stack([x, np.ones_like(x)])
+theta = np.linalg.inv(X.T @ X) @ X.T @ y
+w, b = theta
+
+print(f"weight = {w:.3f}")
+print(f"bias = {b:.3f}")
+```
+
+<p>
+  <LocalizedText
+    en="Because the example is written in MDX, you can later embed charts, quizzes, or custom React callouts directly inside the same lesson."
+    zh="因为这个示例是用 MDX 编写的，后续你可以直接在同一节课里插入图表、测验或自定义 React 提示组件。"
+  />
+</p>
+
+<blockquote>
+  <LocalizedText
+    en="This chapter currently shows the bilingual MDX pattern with text, formulas, and code. You can extend it later with gradient descent, datasets, and exercises."
+    zh="这一章目前主要展示双语 MDX 的基础模式，包括正文、公式和代码。后续你可以继续补充梯度下降、数据集示例和练习题。"
+  />
+</blockquote>
+
+</article>

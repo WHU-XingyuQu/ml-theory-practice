@@ -1,0 +1,50 @@
+import { LocalizedText } from "@/components/localized-text";
+
+export const metadata = {
+  title: "Chapter 3: Decision Trees"
+};
+
+<article className="docs-content">
+
+<h1>
+  <LocalizedText en="Chapter 3: Decision Trees" zh="第 3 章：决策树" />
+</h1>
+
+<p>
+  <LocalizedText
+    en="Decision trees split the feature space into regions and assign a prediction to each region."
+    zh="决策树通过不断划分特征空间，把样本映射到不同区域，并为每个区域给出预测结果。"
+  />
+</p>
+
+<h2>
+  <LocalizedText en="How tree models work" zh="树模型如何工作" />
+</h2>
+
+<ul>
+  <li>
+    <LocalizedText en="choose a feature and threshold to split the data" zh="选择一个特征及其阈值来划分数据" />
+  </li>
+  <li>
+    <LocalizedText en="measure the quality of each split with an impurity metric" zh="用不纯度指标衡量每次划分的质量" />
+  </li>
+  <li>
+    <LocalizedText en="repeat the process until a stopping rule is reached" zh="重复划分，直到满足停止条件" />
+  </li>
+</ul>
+
+<p>
+  <LocalizedText
+    en="Later sections can introduce impurity measures such as entropy and the Gini index, then compare greedy tree growth with ensemble extensions like random forests and gradient boosting."
+    zh="后续章节可以继续引入熵、基尼指数等不纯度指标，再比较贪心生长策略与随机森林、梯度提升树等集成方法。"
+  />
+</p>
+
+<blockquote>
+  <LocalizedText
+    en="This chapter is also intentionally lightweight for now. It is ready for future examples, visual split diagrams, and a small classifier demo."
+    zh="这一章目前也保持轻量结构，后续可以继续补充可视化划分示意图、示例数据和一个小型分类器演示。"
+  />
+</blockquote>
+
+</article>
